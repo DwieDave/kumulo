@@ -6,6 +6,8 @@ All notable changes to kumulo are documented here. Format:
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-04
+
 ### Fixed
 
 - The sops credentials sink failed on Linux with `open /dev/stdin: no such
