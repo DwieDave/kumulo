@@ -26,9 +26,12 @@ const _encryptWithSops = (
   }
 ): Effect.Effect<string, SinkUnavailable | PlatformError> =>
   Effect.scoped(Effect.gen(function*() {
+    // sops opens /dev/stdin by path. Node hands a child its stdin as a socket,
+    // and Linux refuses to open a socket by path (ENXIO), so `cat` reads the
+    // socket and sops gets a pipe, which opens.
     const command = ChildProcess.make(
-      "sops",
-      ["--encrypt", "--input-type", "yaml", "--output-type", "yaml", "--age", ageRecipient, "--", "/dev/stdin"],
+      "/bin/sh",
+      ["-c", 'cat | sops "$@"', "sops", "--encrypt", "--input-type", "yaml", "--output-type", "yaml", "--age", ageRecipient, "--", "/dev/stdin"],
       { stdin: Stream.encodeText(Stream.make(plaintext)) }
     )
 
