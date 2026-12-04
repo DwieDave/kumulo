@@ -6,6 +6,14 @@ All notable changes to kumulo are documented here. Format:
 
 ## [Unreleased]
 
+### Fixed
+
+- The sops credentials sink failed on Linux with `open /dev/stdin: no such
+  device or address`, so `apply` stopped with exit 15 after it had made the
+  buckets. Node hands a child its stdin as a socket, which Linux does not
+  open by path. The sink now runs `cat | sops` under `/bin/sh`, so sops reads
+  a pipe. The plaintext still goes only through stdin.
+
 ## [0.5.0] - 2026-11-22
 
 ### Added
